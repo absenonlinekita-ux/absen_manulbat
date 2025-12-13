@@ -1,0 +1,30 @@
+name: Deploy Absen App to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main # Jalankan workflow saat push ke branch 'main'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # ------------------------------------------------------------------
+      # Opsional: Hapus langkah ini jika Anda hanya menggunakan HTML/CSS/JS murni
+      - name: Setup Node and Install Dependencies
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          cache: 'npm'
+      - run: npm install
+      # ------------------------------------------------------------------
+      
+      # Langkah KRUSIAL: Deploy Pages dari folder /public
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public # Ini memberitahu Pages bahwa 'index.html' ada di sini
